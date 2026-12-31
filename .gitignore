@@ -1,0 +1,17 @@
+.gradle/
+.idea/
+*.iml
+build/
+local.properties
+.downloads/
+*.class
+*.apk
+*.aab
+*.jks
+*.keystore
+*.log
+.env*
+__pycache__/
+app/src/main/assets/ocr/
+app/src/main/assets/katex/fonts/
+app/src/main/assets/katex/katex.min.*
