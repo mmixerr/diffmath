@@ -1,0 +1,27 @@
+DiffMath 1.1 • Offline components
+
+UniMERNet-T, OpenDataLab / wanderkid, Apache License 2.0 (Apache.txt)
+https://github.com/opendatalab/UniMERNet
+https://huggingface.co/wanderkid/unimernet_tiny
+ONNX int8 export and quantization by AquilaIgnis/viveNotes, unchanged:
+https://github.com/AquilaIgnis/viveNotes/releases/tag/models-unimernet-tiny-v1
+https://github.com/AquilaIgnis/viveNotes/blob/master/docs/models.md
+DiffMath converts tokenizer.json into vocab.bin (vocabulary reordered by numeric
+ID, ByteLevel symbols stored as length-prefixed byte sequences). DiffMath uses
+its own Java preprocessing, decoding, crop and math input conversion.
+
+ONNX Runtime 1.23.2, Microsoft, MIT (ORT.txt, ORT-notices.txt)
+https://github.com/microsoft/onnxruntime
+
+KaTeX 0.16.25 (JavaScript, CSS, WOFF2 fonts), MIT (KaTeX.txt)
+https://github.com/KaTeX/KaTeX
+Local display.css and display.js belong to DiffMath.
+
+Google ML Kit Text Recognition Latin 16.0.1 is included for printed text.
+https://developers.google.com/ml-kit/terms
+No example photos or MathWriting training or test data are distributed.
+
+UniMERNet-S, Apache License 2.0. See UniMERNet-S-NOTICE.txt and UniMERNet-S-manifest.json.
+https://huggingface.co/wanderkid/unimernet_small
+https://github.com/AquilaIgnis/viveNotes/releases/tag/models-unimernet-small-v1
+Unmodified int8 encoder and decoder. Same converted vocabulary as UniMERNet-T.

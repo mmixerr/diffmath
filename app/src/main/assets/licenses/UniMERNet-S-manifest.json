@@ -1,0 +1,173 @@
+{
+  "model": "UniMERNet Small",
+  "source": {
+    "repository": "wanderkid/unimernet_small",
+    "revision": "82cb85440138c2038680fca410c8f70bb7343d6d",
+    "checkpoint": "unimernet_small.pth",
+    "sha256": "fa54b0a8126bb60060bc90818ce20a5ca1b5dd5d7da5c0983579f5c3a2cc90ea",
+    "url": "https://huggingface.co/wanderkid/unimernet_small/tree/82cb85440138c2038680fca410c8f70bb7343d6d",
+    "license": "Apache-2.0"
+  },
+  "opset": 17,
+  "inference": {
+    "pixels": [
+      1,
+      1,
+      192,
+      672
+    ],
+    "memory": [
+      1,
+      126,
+      768
+    ],
+    "past_keys": [
+      8,
+      1,
+      16,
+      "prefix",
+      24
+    ],
+    "past_values": [
+      8,
+      1,
+      16,
+      "prefix",
+      48
+    ],
+    "start_token": 0,
+    "end_token": 2,
+    "maximum_tokens": 512,
+    "preprocessing": "grayscale; contrast-based margin crop; single bilinear resize to fit; centered black padding; mean 0.7931, standard deviation 0.1738",
+    "decoding": "greedy; each decoder step consumes one token and carries the self-attention cache"
+  },
+  "quantization": {
+    "weights": "QInt8",
+    "operations": [
+      "MatMul",
+      "Gather"
+    ],
+    "convolutions": "FP32"
+  },
+  "artifacts": [
+    {
+      "file_name": "unimernet-small-decoder-int8.onnx",
+      "bytes": 144912813,
+      "sha256": "6fb715a5e9b840b0e4b8f9cb98dbe815f5563c18c49ed8938d630e145820140e"
+    },
+    {
+      "file_name": "unimernet-small-encoder-int8.onnx",
+      "bytes": 61983109,
+      "sha256": "4982c38cbed338e5bdc24420322128c63bef7199415eb8662c74a32fbdf665d8"
+    },
+    {
+      "file_name": "unimernet-small-tokenizer.json",
+      "bytes": 2140013,
+      "sha256": "02c318d9cfa95bf323371762b8f838a82709530274d36dba6eca880f0add6cc4"
+    }
+  ],
+  "suggested_release_tag": "models-unimernet-small-v1",
+  "release_status": "Prepared locally for user upload; not wired into the application model catalog",
+  "export_toolchain": {
+    "python": "3.12.13",
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu",
+    "unimernet": "0.2.3",
+    "transformers": "4.42.4",
+    "onnx": "1.19.0",
+    "onnxruntime": "1.27.0",
+    "scripts": {
+      "export_unimernet.py": "fb0da48317beaecac54ead416cf3d973a07fdf5c44b8a46ee659874fbaba9333",
+      "generate_android_fixtures.py": "e7e2cc0866dd77c8f601e71fba91cf575c537b85f4d8be6d699438d80fb0bcb3",
+      "test_preprocess.py": "0990498ff27236fd0e1a13e73789869d2ba8698554f2cf271248b751cf8abbab",
+      "validate_unimernet.py": "f529a05095fe0fdda7a3cb060f789f8805df0550841eeaaf47ad5624192122b9"
+    }
+  },
+  "validation": {
+    "fixtures": 264,
+    "fp32_matches_pytorch": 264,
+    "int8_matches_pytorch": 258,
+    "int8_differences": "Six matrix readings, all incorrect in both variants; no change to the correct-expression count or mean token similarity in this corpus.",
+    "accuracy_by_stem": {
+      "3": {
+        "pytorch": {
+          "correct": 77,
+          "total": 88,
+          "mean_token_similarity": 0.8821548821548822
+        },
+        "fp32": {
+          "correct": 77,
+          "total": 88,
+          "mean_token_similarity": 0.8821548821548822
+        },
+        "int8": {
+          "correct": 77,
+          "total": 88,
+          "mean_token_similarity": 0.8821548821548822
+        }
+      },
+      "4": {
+        "pytorch": {
+          "correct": 77,
+          "total": 88,
+          "mean_token_similarity": 0.8821548821548822
+        },
+        "fp32": {
+          "correct": 77,
+          "total": 88,
+          "mean_token_similarity": 0.8821548821548822
+        },
+        "int8": {
+          "correct": 77,
+          "total": 88,
+          "mean_token_similarity": 0.8821548821548822
+        }
+      },
+      "6": {
+        "pytorch": {
+          "correct": 75,
+          "total": 88,
+          "mean_token_similarity": 0.8798591980410162
+        },
+        "fp32": {
+          "correct": 75,
+          "total": 88,
+          "mean_token_similarity": 0.8798591980410162
+        },
+        "int8": {
+          "correct": 75,
+          "total": 88,
+          "mean_token_similarity": 0.8798591980410162
+        }
+      }
+    },
+    "numeric_cache_prefix_lengths": [
+      0,
+      1,
+      2,
+      126,
+      127,
+      511
+    ],
+    "onnx_checker": "Both FP32 and INT8 graphs passed full_check",
+    "jvm_runtime": "Both variants passed the handwritten formula contract on ONNX Runtime Java 1.27.0",
+    "median_seconds_4_cpu_threads": {
+      "pytorch": 0.6216987795000932,
+      "fp32": 0.44702415150004526,
+      "int8": 0.1894375519998448
+    },
+    "scope": "Eight handwritten expressions at three stems and eleven perturbations; a conversion regression corpus, not a representative accuracy benchmark."
+  },
+  "fp32_reference_artifacts": [
+    {
+      "file_name": "unimernet-small-decoder.onnx",
+      "bytes": 576847432,
+      "sha256": "ce49c1ede1c2b9cea7eea3db343df6b0daf512f2dcc087b5fc513b04aa0be14a"
+    },
+    {
+      "file_name": "unimernet-small-encoder.onnx",
+      "bytes": 235127231,
+      "sha256": "96d7650048e83b2b87a409440639ad28bbc7e05c6697557c1c1a8eff25927643"
+    }
+  ]
+}

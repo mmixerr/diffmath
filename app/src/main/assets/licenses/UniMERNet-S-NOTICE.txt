@@ -1,0 +1,15 @@
+UniMERNet Small ONNX conversion
+
+Original model: wanderkid/unimernet_small
+Source project: https://github.com/opendatalab/UniMERNet
+Model revision: 82cb85440138c2038680fca410c8f70bb7343d6d
+Model authors: Bin Wang, Zhuangcheng Gu, Guang Liang, Chao Xu, Bo Zhang, Botian Shi, Conghui He.
+License: Apache License 2.0 (see LICENSE).
+
+Changes: the original checkpoint was exported into separate encoder and cached single-step
+decoder graphs at ONNX opset 17. The files ending in -int8.onnx additionally use dynamic
+INT8 quantization for MatMul and Gather weights. Convolutions remain FP32.
+The tokenizer is copied unchanged from the pinned original model.
+
+Export and validation tooling: tools/unimernet in Vive Notes [KMP].
+See manifest.json for source and artifact checksums and validation.json for measured parity.
